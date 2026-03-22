@@ -1,0 +1,17 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+APP_DIR="__KLIPPERSCREEN_APP_DIR__"
+VENV_DIR="__KLIPPERSCREEN_VENV_DIR__"
+CONFIG_PATH="__KLIPPERSCREEN_CONFIG_PATH__"
+TOOLBOX_NAME="__TOOLBOX_NAME__"
+
+xhost +SI:localuser:"$(id -un)" >/dev/null 2>&1 || true
+
+exec toolbox run -c "$TOOLBOX_NAME" bash -lc "
+  set -euo pipefail
+  cd $(printf '%q' "$APP_DIR")
+  source $(printf '%q' "$VENV_DIR")/bin/activate
+  export GDK_BACKEND=x11
+  exec python3 screen.py -c $(printf '%q' "$CONFIG_PATH")
+"
