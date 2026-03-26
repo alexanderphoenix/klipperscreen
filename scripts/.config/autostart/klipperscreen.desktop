@@ -1,6 +1,6 @@
 [Desktop Entry]
 Type=Application
 Name=KlipperScreen
-Exec=__HOST_LAUNCHER_PATH__
+Exec=__HOST_SERVICE_LAUNCHER_PATH__
 Terminal=false
 X-GNOME-Autostart-enabled=true
